@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de Mateus Felipe Meneghin, desenvolvedor Front-end com especialidade em HTML, CSS e JavaScript.">
+    <title>Mateus Meneghin | Desenvolvedor Front-end</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="./styles/styles.css">
+    <script src="./scripts/script.js" defer></script>
+</head>
+<body class="pagina-home">
+    <header class="cabecalho">
+        <nav class="cabecalho__menu" aria-label="Menu principal">
+            <a class="cabecalho__menu__link" href="index.html" aria-current="page">Home</a>
+            <a class="cabecalho__menu__link" href="about.html">Sobre mim</a>
+            <a class="cabecalho__menu__link" href="curriculo.html">Currículo</a>
+        </nav>
+    </header>
+
+    <main class="curriculo">
+        <!-- Apresentação -->
+        <section class="apresentacao">
+            <div class="apresentacao__conteudo">
+                <p class="curriculo__etiqueta">Desenvolvedor Front-end</p>
+                <h1 class="apresentacao__titulo">Eleve seu negócio digital a outro nível <strong class="destaque">com um Front-end de qualidade!</strong></h1>
+                <p class="curriculo__resumo">Olá! Sou Mateus Felipe Meneghin, desenvolvedor Front-end com&nbsp;especialidade em <strong class="destaque">HTML, CSS</strong> e <strong class="destaque">JavaScript</strong>. Ajudo pequenos negócios e designers a colocarem em prática boas ideias, criando&nbsp;interfaces modernas, funcionais e intuitivas.</p>
+
+                <div class="botoes">
+                    <a class="botao" href="https://github.com/mateusmeneghin-ui?tab=repositories" target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/icones/codigo-escuro.svg" alt="" width="24" height="24">
+                        Ver projetos
+                    </a>
+                    <a class="botao botao--contorno" href="about.html">
+                        <img src="./assets/icones/pessoa-claro.svg" alt="" width="24" height="24">
+                        Conheça mais sobre mim
+                    </a>
+                </div>
+
+                <h2 class="redes__titulo">Acesse minhas redes:</h2>
+                <div class="redes">
+                    <a class="redes__link" href="https://github.com/mateusmeneghin-ui" target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/icones/github-claro.svg" alt="" width="28" height="28">
+                        GitHub
+                    </a>
+                    <a class="redes__link" href="https://www.linkedin.com/in/mateusmeneghin/" target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/icones/linkedin-azul.svg" alt="" width="28" height="28">
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+
+            <!-- As formas laranja do fundo são feitas no CSS (.retrato::before e ::after) -->
+            <div class="retrato">
+                <div class="retrato__moldura">
+                    <img class="retrato__foto" src="./assets/Mateus2-otimizada.jpg" alt="Foto de Mateus Felipe Meneghin de terno cinza e gravata laranja" width="900" height="1200">
+                </div>
+            </div>
+        </section>
+
+        <!-- Diferenciais -->
+        <section class="destaques" aria-label="Diferenciais">
+            <article class="cartao">
+                <h2 class="destaques__titulo"><img src="./assets/icones/tecnologia.svg" alt="" width="40" height="40">Interfaces modernas</h2>
+                <p>Layouts organizados, responsivos e&nbsp;com foco na experiência do usuário.</p>
+            </article>
+            <article class="cartao">
+                <h2 class="destaques__titulo"><img src="./assets/icones/performance.svg" alt="" width="40" height="40">Performance e qualidade</h2>
+                <p>Códigos limpos, estruturados e de&nbsp;fácil&nbsp;manutenção.</p>
+            </article>
+            <article class="cartao">
+                <h2 class="destaques__titulo"><img src="./assets/icones/objetivo-foco.svg" alt="" width="40" height="40">Foco no seu objetivo</h2>
+                <p>Soluções personalizadas para o&nbsp;seu&nbsp;negócio ou projeto.</p>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

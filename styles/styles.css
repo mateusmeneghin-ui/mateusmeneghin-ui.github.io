@@ -1,0 +1,1017 @@
+/* ---------- Variáveis e base ---------- */
+:root {
+    --cor-primaria: #111315;
+    --cor-secundaria: #f6f6f6;
+    --cor-terciaria: #FF6200;
+    --cor-hover: #DEAA79;
+    --cor-cartao: #191b1d;
+    --cor-borda: #3a3c3f;
+    --cor-texto-suave: #d6d6d6;
+
+    --fonte-primaria: 'Montserrat', sans-serif;
+
+    /* Espaço lateral: cresce junto com a tela */
+    --espaco-lateral: clamp(1.25rem, 5vw, 4rem);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cor-primaria);
+    color: var(--cor-secundaria);
+    font-family: var(--fonte-primaria);
+    line-height: 1.7;
+}
+
+/* Ocupa o espaço livre e mantém o rodapé sempre embaixo */
+main {
+    flex: 1;
+    width: 100%;
+    margin: 0 auto;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    transition: color 0.2s, background-color 0.2s;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--cor-hover);
+    outline-offset: 4px;
+}
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+    padding: 1.25rem var(--espaco-lateral);
+}
+
+.cabecalho__menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem clamp(1rem, 6vw, 5rem);
+}
+
+.cabecalho__menu__link {
+    padding: 0.6rem 0;
+    border-bottom: 2px solid transparent;
+    color: var(--cor-terciaria);
+    font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cabecalho__menu__link:hover {
+    color: var(--cor-hover);
+}
+
+.cabecalho__menu__link[aria-current="page"] {
+    border-bottom-color: currentColor;
+}
+
+/* ---------- Textos ---------- */
+.destaque {
+    color: var(--cor-terciaria);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape,
+.sobre__rodape {
+    padding: 0 var(--espaco-lateral) 1.5rem;
+    color: var(--cor-texto-suave);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Respeita quem prefere menos animações */
+@media (prefers-reduced-motion: reduce) {
+    a {
+        transition: none;
+    }
+}
+
+/* ==================== Partes usadas nas três páginas ====================
+   Mudar algo aqui altera a Home, a Sobre mim e o Currículo. */
+.curriculo {
+    max-width: calc(1120px + 2 * var(--espaco-lateral));
+    padding: 1rem var(--espaco-lateral) 2.5rem;
+    color: var(--cor-texto-suave);
+    line-height: 1.6;
+}
+
+/* Topo */
+.curriculo__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.curriculo__intro {
+    max-width: 660px;
+}
+
+.curriculo__etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--cor-terciaria);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.curriculo__etiqueta::before {
+    content: "";
+    width: 2.25rem;
+    height: 3px;
+    background-color: currentColor;
+}
+
+.curriculo__titulo {
+    color: var(--cor-secundaria);
+    font-size: clamp(1.7rem, 1rem + 3vw, 2.9rem);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.curriculo__cargo {
+    margin-bottom: 0.5rem;
+    color: var(--cor-terciaria);
+    font-size: clamp(1.2rem, 1rem + 1vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.curriculo__nome {
+    display: none;
+}
+
+.curriculo__resumo {
+    font-size: 1.05rem;
+}
+
+.curriculo__ilustracao {
+    display: none;
+    width: 36%;
+    max-width: 400px;
+    height: auto;
+}
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 0.75rem;
+    background-color: var(--cor-terciaria);
+    color: var(--cor-primaria);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.botao:hover {
+    background-color: var(--cor-hover);
+}
+
+/* Seções: uma coluna no celular, duas no computador */
+.curriculo__grade {
+    display: grid;
+    gap: 2rem 3rem;
+    padding-top: 1.75rem;
+}
+
+.secao {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.secao__titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--cor-terciaria);
+    font-size: clamp(1.2rem, 1rem + 0.8vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.cartao {
+    padding: 1.1rem 1.5rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 1rem;
+    background-color: var(--cor-cartao);
+}
+
+.cartao--linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+}
+
+.cartao__titulo {
+    color: var(--cor-secundaria);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.cartao__titulo--menor {
+    font-size: 1rem;
+}
+
+.cartao__data {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.2rem 0;
+}
+
+.cartao__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--cor-terciaria);
+    white-space: nowrap;
+}
+
+.cartao__link:hover {
+    color: var(--cor-hover);
+}
+
+.selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.selo--concluido {
+    margin-top: 0.5rem;
+    background-color: #12301d;
+    color: #3ddc74;
+}
+
+.competencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    list-style: none;
+}
+
+.competencias__item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 1rem;
+    background-color: var(--cor-cartao);
+    color: var(--cor-secundaria);
+}
+
+/* Contatos no fim da página */
+.contatos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem clamp(1.5rem, 6vw, 4.5rem);
+    width: calc(100% - 2 * var(--espaco-lateral));
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.5rem 0 2rem;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.contatos__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--cor-secundaria);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contatos__link:hover {
+    color: var(--cor-terciaria);
+}
+
+@media (min-width: 900px) {
+    .curriculo__ilustracao {
+        display: block;
+    }
+
+    .curriculo__grade {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Tela larga: competências em duas linhas de quatro */
+@media screen and (min-width: 1200px) {
+    .curriculo__grade {
+        grid-template-columns: 1fr 1.12fr;
+        column-gap: 2.5rem;
+    }
+
+    .competencias {
+        gap: 0.9rem 0.5rem;
+    }
+
+    .competencias__item {
+        gap: 0.4rem;
+        padding: 0.7rem;
+        font-size: 0.84rem;
+    }
+
+    .competencias__item img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .cartao--linha {
+        flex-wrap: nowrap;
+    }
+
+    .cartao--linha > :last-child {
+        flex-shrink: 0;
+    }
+}
+
+/* ==================== Só da Sobre mim ==================== */
+.sobre__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.sobre__texto strong:last-child {
+    white-space: nowrap;
+}
+
+.sobre__texto strong {
+    color: var(--cor-secundaria);
+}
+
+.botoes,
+.sobre__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.botoes .botao,
+.sobre__botoes .botao {
+    margin-top: 0;
+}
+
+.botao--contorno {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--cor-secundaria);
+    color: var(--cor-secundaria);
+}
+
+.botao--contorno:hover {
+    background-color: rgba(255, 98, 0, 0.2);
+}
+
+/* As bordas da foto somem aos poucos no fundo */
+.sobre__foto {
+    width: 42%;
+    max-width: 480px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 14%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.sobre__coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    min-width: 0;
+}
+
+.sobre__trajetoria {
+    flex: 1;
+}
+
+/* Linha do tempo */
+.linha-do-tempo {
+    list-style: none;
+}
+
+.linha-do-tempo__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0 0 1.75rem 1.9rem;
+}
+
+.linha-do-tempo__item:last-child {
+    padding-bottom: 0;
+}
+
+/* Bolinha */
+.linha-do-tempo__item::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    left: 0;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background-color: var(--cor-terciaria);
+}
+
+/* Linha até o próximo marco */
+.linha-do-tempo__item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    bottom: -0.6rem;
+    left: calc(0.45rem - 1px);
+    width: 2px;
+    background-color: var(--cor-terciaria);
+}
+
+.linha-do-tempo__ano {
+    flex-shrink: 0;
+    min-width: 4.4rem;
+    text-align: center;
+    padding: 0.1rem 0.75rem;
+    border-radius: 0.6rem;
+    background-color: #3a2413;
+    color: #ffab57;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.linha-do-tempo__titulo {
+    color: var(--cor-secundaria);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.objetivos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    list-style: none;
+}
+
+.objetivos__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+.objetivos__item img {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+/* Frase de encerramento */
+.frase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--cor-terciaria);
+    border-radius: 1rem;
+    color: var(--cor-terciaria);
+    font-size: clamp(1rem, 0.9rem + 0.25vw, 1.1rem);
+    font-style: italic;
+    font-weight: 700;
+}
+
+.frase img {
+    transform: rotate(180deg);
+    flex-shrink: 0;
+}
+
+.frase p {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--cor-borda);
+}
+
+@media (min-width: 600px) {
+    .linha-do-tempo__item {
+        flex-direction: row;
+        gap: 1.25rem;
+    }
+}
+
+/* ==================== Só da Home ==================== */
+.pagina-home {
+    --cor-primaria: #0d0d11;
+    --cor-terciaria: #ff6a00;
+    --cor-cartao: #151518;
+    --cor-borda: #6b6a6d;
+    --cor-texto-suave: #f0f0f0;
+}
+
+.pagina-home .curriculo {
+    max-width: calc(1360px + 2 * var(--espaco-lateral));
+}
+
+/* Celular primeiro: foto em cima, texto embaixo */
+.apresentacao {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 3rem;
+    padding: 1.5rem 0 2.4rem;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.apresentacao__conteudo {
+    width: 100%;
+    max-width: 610px;
+}
+
+.apresentacao__titulo {
+    margin: 0.9rem 0 1.1rem;
+    color: #ffffff;
+    font-size: clamp(1.7rem, 1.2rem + 2vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.apresentacao .destaque {
+    font-weight: 600;
+}
+
+.apresentacao__titulo .destaque {
+    font-weight: 700;
+}
+
+.redes__titulo {
+    margin: 1.75rem 0 0.75rem;
+    color: var(--cor-secundaria);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+}
+
+.redes__link {
+    flex: 1 1 180px;
+    max-width: 293px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    min-height: 3.55rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--cor-terciaria);
+    border-radius: 0.9rem;
+    color: var(--cor-secundaria);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.redes__link:hover {
+    background-color: rgba(255, 106, 0, 0.2);
+}
+
+/* Foto com borda, brilho e formas geométricas atrás */
+.retrato {
+    position: relative;
+    isolation: isolate;
+    flex-shrink: 0;
+    width: min(66%, 280px);
+}
+
+.retrato__moldura {
+    position: relative;
+    aspect-ratio: 415 / 517;
+    overflow: hidden;
+    border: 3px solid #ff8420;
+    border-radius: 1.9rem;
+    box-shadow: 0 0 5rem rgba(255, 106, 0, 0.3), 0 0 1rem rgba(255, 106, 0, 0.35);
+}
+
+/* Só enquadra a foto: a proporção original é mantida */
+.retrato__foto {
+    position: absolute;
+    bottom: -1.5%;
+    left: -2.7%;
+    width: 105.4%;
+    max-width: none;
+    height: auto;
+}
+
+.retrato::before,
+.retrato::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 106, 0, 0.6);
+    border-radius: 1.4rem;
+    transform: skew(-11.3deg, -11.3deg);
+}
+
+/* Forma da direita, em cima */
+.retrato::before {
+    top: -3.7%;
+    right: -8.2%;
+    width: 60%;
+    height: 62%;
+    background: linear-gradient(#5a240a, #451c0b);
+}
+
+/* Forma da esquerda, embaixo */
+.retrato::after {
+    bottom: 18.4%;
+    left: -17%;
+    width: 48%;
+    height: 64%;
+    background: linear-gradient(170deg, #d95400, #823104 50%, #54200a);
+}
+
+/* Cartões de baixo */
+.destaques {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: 2.1rem;
+}
+
+.destaques__titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.6rem;
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+@media (min-width: 900px) {
+    .apresentacao {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: clamp(4.5rem, 7.2vw, 7rem);
+    }
+
+    .retrato {
+        width: 33%;
+        margin-right: 3.5%;
+    }
+
+    .destaques {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Computador: medidas da referência, que encolhem junto com a tela */
+@media (min-width: 1200px) {
+    .pagina-home .cabecalho {
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+    }
+
+    .pagina-home .cabecalho__menu {
+        gap: 4.4rem;
+    }
+
+    .pagina-home .cabecalho__menu__link {
+        padding: 0.4rem 0.2rem;
+        border-bottom-width: 4px;
+        font-size: 1.38rem;
+        font-weight: 600;
+    }
+
+    .pagina-home .curriculo {
+        width: 88.6%;
+        max-width: 1360px;
+        padding: 2.3rem 0 3rem;
+    }
+
+    .apresentacao {
+        align-items: flex-start;
+        gap: 0;
+        padding: 0 0 2.4rem;
+    }
+
+    .apresentacao__conteudo {
+        flex: 0 0 56%;
+        max-width: none;
+        padding-left: 2.9%;
+    }
+
+    .apresentacao .curriculo__etiqueta {
+        gap: 1.2rem;
+        font-size: clamp(1rem, 1.3vw, 1.25rem);
+        letter-spacing: 0.03em;
+    }
+
+    .apresentacao .curriculo__etiqueta::before {
+        width: 3.2rem;
+        height: 4px;
+    }
+
+    .apresentacao__titulo {
+        font-size: clamp(2.5rem, 3.45vw, 3.3rem);
+        line-height: 1.04;
+    }
+
+    .apresentacao .curriculo__resumo {
+        font-size: clamp(1.05rem, 1.41vw, 1.36rem);
+        line-height: 1.42;
+    }
+
+    .apresentacao .botoes {
+        gap: 1.85rem;
+        margin-top: 1.9rem;
+    }
+
+    .apresentacao .botao {
+        min-height: 3.45rem;
+        padding: 0.5rem 2rem;
+        gap: 1.1rem;
+        border-radius: 0.9rem;
+        font-size: clamp(1rem, 1.33vw, 1.28rem);
+    }
+
+    .apresentacao .botao img {
+        width: 2.1rem;
+        height: 2.1rem;
+    }
+
+    .apresentacao .botao--contorno {
+        box-shadow: inset 0 0 0 2px var(--cor-secundaria);
+        font-size: clamp(0.95rem, 1.19vw, 1.15rem);
+        font-weight: 600;
+    }
+
+    .redes__titulo {
+        margin-top: 2.1rem;
+        font-size: clamp(1.1rem, 1.45vw, 1.4rem);
+    }
+
+    .redes__link {
+        font-size: clamp(1rem, 1.3vw, 1.25rem);
+    }
+
+    .retrato {
+        width: 30.5%;
+        margin-top: 1.7rem;
+        margin-right: 6.8%;
+    }
+
+    .destaques {
+        gap: 1.7rem;
+    }
+
+    .destaques .cartao {
+        padding: 1.4rem clamp(1.2rem, 1.95vw, 1.85rem) 1.9rem;
+        font-size: clamp(0.95rem, 1.255vw, 1.205rem);
+        line-height: 1.6;
+    }
+
+    .destaques__titulo {
+        font-size: clamp(1.1rem, 1.45vw, 1.39rem);
+    }
+
+    .destaques__titulo img {
+        width: clamp(2.5rem, 3.5vw, 3.4rem);
+        height: auto;
+    }
+}
+
+/* ==================== Efeitos visuais ====================
+   Trabalham junto com scripts/script.js. Ficam desligados na impressão
+   e para quem pede menos animações no sistema. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    /* Transição suave ao trocar de página (navegadores compatíveis) */
+    @view-transition {
+        navigation: auto;
+    }
+
+    /* Surgir ao entrar na tela */
+    .revelar:not(.revelar--visivel) {
+        opacity: 0;
+    }
+
+    .revelar--visivel {
+        animation: surgir 0.6s ease-out backwards;
+    }
+
+    .linha-do-tempo__item.revelar--visivel::after {
+        transform-origin: top;
+        animation: crescer 0.9s 0.3s ease-out backwards;
+    }
+
+    /* Botões, cartões e etiquetas */
+    .botao,
+    .redes__link,
+    .cartao,
+    .competencias__item,
+    .cabecalho__menu__link {
+        transition: transform 0.25s, border-color 0.25s, background-color 0.25s, color 0.25s, box-shadow 0.25s;
+    }
+
+    /* Foto da Home */
+    .retrato__moldura {
+        transform: perspective(900px)
+            rotateX(calc(var(--mouse-y, 0) * -9deg))
+            rotateY(calc(var(--mouse-x, 0) * 9deg));
+        transition: transform 0.25s ease-out;
+    }
+
+    .retrato::before,
+    .retrato::after {
+        transition: translate 0.35s ease-out;
+    }
+
+    .retrato::before {
+        translate: calc(var(--mouse-x, 0) * -26px) calc(var(--mouse-y, 0) * -26px);
+    }
+
+    .retrato::after {
+        translate: calc(var(--mouse-x, 0) * 26px) calc(var(--mouse-y, 0) * 26px);
+    }
+
+    /* Notebook do Currículo flutua devagar */
+    .pagina-curriculo .curriculo__ilustracao.revelar--visivel {
+        animation: surgir 0.6s ease-out backwards, flutuar 5s 0.8s ease-in-out infinite alternate;
+    }
+}
+
+/* Só com mouse: no celular o hover ficaria preso após o toque */
+@media screen and (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .botao:hover,
+    .redes__link:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0.5rem 1.5rem rgba(255, 98, 0, 0.35);
+    }
+
+    .botao:active,
+    .redes__link:active {
+        transform: none;
+    }
+
+    .botao--contorno:hover {
+        box-shadow: inset 0 0 0 1px var(--cor-terciaria), 0 0.5rem 1.5rem rgba(255, 98, 0, 0.2);
+    }
+
+    .cabecalho__menu__link:hover {
+        border-bottom-color: currentColor;
+    }
+
+    .cartao:hover {
+        border-color: var(--cor-terciaria);
+        background-image: radial-gradient(circle 16rem at var(--luz-x, 50%) var(--luz-y, 50%), rgba(255, 98, 0, 0.16), transparent);
+    }
+
+    .destaques .cartao:hover {
+        transform: translateY(-5px);
+    }
+
+    .competencias__item:hover {
+        transform: translateY(-3px);
+        border-color: var(--cor-terciaria);
+    }
+}
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        translate: 0 24px;
+    }
+}
+
+@keyframes crescer {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+@keyframes flutuar {
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+/* Versão clara para imprimir ou salvar em PDF */
+@media print {
+    @page {
+        size: A4;
+        margin: 14mm;
+    }
+
+    /* Reduz tudo para o currículo caber em uma página */
+    html:has(.pagina-curriculo) {
+        font-size: 12.5px;
+    }
+
+    .secao__titulo img {
+        width: 26px;
+        height: 26px;
+    }
+
+    .competencias__item img,
+    .contatos__link img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .pagina-home,
+    .pagina-sobre,
+    .pagina-curriculo {
+        --cor-primaria: #ffffff;
+        --cor-secundaria: #111315;
+        --cor-terciaria: #b84300;
+        --cor-cartao: #ffffff;
+        --cor-borda: #c9c9c9;
+        --cor-texto-suave: #333333;
+        min-height: 0;
+    }
+
+    .cabecalho,
+    .pagina-curriculo .curriculo__etiqueta,
+    .pagina-curriculo .curriculo__titulo,
+    .curriculo__ilustracao,
+    .botao,
+    .contatos__link--email {
+        display: none;
+    }
+
+    .curriculo {
+        padding: 0 0 1rem;
+    }
+
+    .curriculo__nome {
+        display: block;
+        color: var(--cor-secundaria);
+        font-size: 20pt;
+        font-weight: 700;
+    }
+
+    .curriculo__intro {
+        display: flex;
+        flex-direction: column;
+        max-width: none;
+    }
+
+    .curriculo__nome {
+        order: -1;
+    }
+
+    .curriculo__grade {
+        gap: 1.1rem;
+    }
+
+    .secao {
+        gap: 0.6rem;
+        break-inside: avoid;
+    }
+
+    .selo {
+        padding: 0;
+        background: none;
+        color: var(--cor-texto-suave);
+    }
+
+    .selo img {
+        display: none;
+    }
+
+    .contatos {
+        width: 100%;
+        padding: 1rem 0 0;
+    }
+}

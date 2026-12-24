@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça a trajetória de Mateus Felipe Meneghin, formado em Análise e Desenvolvimento de Sistemas e desenvolvedor Web com foco em Front-End.">
+    <title>Sobre mim | Mateus Meneghin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="./styles/styles.css">
+    <script src="./scripts/script.js" defer></script>
+</head>
+<body class="pagina-sobre">
+    <header class="cabecalho">
+        <nav class="cabecalho__menu" aria-label="Menu principal">
+            <a class="cabecalho__menu__link" href="index.html">Home</a>
+            <a class="cabecalho__menu__link" href="about.html" aria-current="page">Sobre mim</a>
+            <a class="cabecalho__menu__link" href="curriculo.html">Currículo</a>
+        </nav>
+    </header>
+
+    <main class="curriculo">
+        <!-- Apresentação pessoal -->
+        <section class="curriculo__topo">
+            <div class="curriculo__intro">
+                <p class="curriculo__etiqueta">Minha história</p>
+                <h1 class="curriculo__titulo">Sobre mim</h1>
+                <p class="curriculo__cargo">Mateus Felipe Meneghin</p>
+                <div class="sobre__texto">
+                    <p>Olá, sou Mateus Felipe Meneghin. Sou formado em <strong>Análise e Desenvolvimento de Sistemas</strong> e <strong>desenvolvedor Web</strong> com foco em <strong>Front-End</strong>.</p>
+                    <p>Minha trajetória com a tecnologia começou em 2017, quando a curiosidade pelo funcionamento dos computadores despertou uma paixão que se transformou em minha escolha profissional.</p>
+                    <p>Hoje, direciono meus conhecimentos para o desenvolvimento de interfaces modernas, funcionais e intuitivas, unindo tecnologia, criatividade e aprendizado contínuo.</p>
+                </div>
+                <div class="sobre__botoes">
+                    <a class="botao" href="https://github.com/mateusmeneghin-ui?tab=repositories" target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/icones/codigo-escuro.svg" alt="" width="24" height="24">
+                        Ver projetos
+                    </a>
+                    <a class="botao botao--contorno" href="./assets/curriculo-mateus-meneghin.pdf" download>
+                        <img src="./assets/icones/baixar-claro.svg" alt="" width="24" height="24">
+                        Baixar currículo (PDF)
+                    </a>
+                </div>
+            </div>
+            <img class="curriculo__ilustracao sobre__foto" src="./assets/sobre-mesa-trabalho.jpg" alt="" width="676" height="406">
+        </section>
+
+        <div class="curriculo__grade">
+            <section class="secao" aria-labelledby="trajetoria">
+                <h2 class="secao__titulo" id="trajetoria"><img src="./assets/icones/trajetoria.svg" alt="" width="38" height="38">Minha trajetória</h2>
+                <div class="cartao sobre__trajetoria">
+                    <!-- Para adicionar um marco, copie um dos <li> abaixo -->
+                    <ol class="linha-do-tempo">
+                        <li class="linha-do-tempo__item">
+                            <time class="linha-do-tempo__ano" datetime="2017">2017</time>
+                            <div>
+                                <h3 class="linha-do-tempo__titulo">O início com a tecnologia</h3>
+                                <p>Minha história com a tecnologia começou em 2017, quando tive meu primeiro computador. O que inicialmente era apenas curiosidade pelo funcionamento das máquinas tornou-se uma verdadeira paixão. Ao longo dos anos, acompanhei a evolução da tecnologia, realizei upgrades em meus computadores e ampliei meus conhecimentos em hardware e software.</p>
+                            </div>
+                        </li>
+                        <li class="linha-do-tempo__item">
+                            <time class="linha-do-tempo__ano" datetime="2025">2025</time>
+                            <div>
+                                <h3 class="linha-do-tempo__titulo">Experiência profissional</h3>
+                                <p>Em 2025, tive a oportunidade de atuar no setor de Tecnologia da Informação da Prefeitura Municipal de Céu Azul, adquirindo experiência com suporte técnico, manutenção de equipamentos e resolução de problemas tecnológicos.</p>
+                            </div>
+                        </li>
+                        <li class="linha-do-tempo__item">
+                            <time class="linha-do-tempo__ano" datetime="2026">2026</time>
+                            <div>
+                                <h3 class="linha-do-tempo__titulo">Formação e direcionamento</h3>
+                                <p>Com minha formação acadêmica, direcionei minha carreira para o desenvolvimento Web, utilizando HTML, CSS e JavaScript para transformar ideias em interfaces modernas, funcionais e intuitivas.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <div class="sobre__coluna">
+                <section class="secao" aria-labelledby="proposito">
+                    <h2 class="secao__titulo" id="proposito"><img src="./assets/icones/proposito.svg" alt="" width="38" height="38">O que me move</h2>
+                    <div class="cartao">
+                        <p>Sou movido pela curiosidade, pela criatividade e pela busca constante por conhecimento. Acredito no poder da tecnologia para resolver problemas, melhorar processos e criar experiências que realmente façam diferença na vida das pessoas.</p>
+                    </div>
+                </section>
+
+                <section class="secao" aria-labelledby="interesses">
+                    <h2 class="secao__titulo" id="interesses"><img src="./assets/icones/interesses.svg" alt="" width="38" height="38">Meus interesses</h2>
+                    <ul class="competencias">
+                        <li class="competencias__item"><img src="./assets/icones/codigo.svg" alt="" width="26" height="26">Desenvolvimento Web</li>
+                        <li class="competencias__item"><img src="./assets/icones/tecnologia.svg" alt="" width="26" height="26">Tecnologia</li>
+                        <li class="competencias__item"><img src="./assets/icones/processador.svg" alt="" width="26" height="26">Hardware</li>
+                        <li class="competencias__item"><img src="./assets/icones/games.svg" alt="" width="26" height="26">Games</li>
+                        <li class="competencias__item"><img src="./assets/icones/simulacao-voo.svg" alt="" width="26" height="26">Simulação de Voo</li>
+                        <li class="competencias__item"><img src="./assets/icones/academia.svg" alt="" width="26" height="26">Academia</li>
+                        <li class="competencias__item"><img src="./assets/icones/automotivo.svg" alt="" width="26" height="26">Automotivo</li>
+                    </ul>
+                </section>
+
+                <section class="secao" aria-labelledby="objetivos">
+                    <h2 class="secao__titulo" id="objetivos"><img src="./assets/icones/objetivos.svg" alt="" width="38" height="38">Objetivos</h2>
+                    <div class="cartao">
+                        <p>Meu objetivo é evoluir profissionalmente e desenvolver soluções que unam tecnologia, funcionalidade e uma excelente experiência para o usuário.</p>
+                        <ul class="objetivos">
+                            <li class="objetivos__item"><img src="./assets/icones/objetivo-item.svg" alt="" width="22" height="22">Evoluir profissionalmente na área de desenvolvimento Web.</li>
+                            <li class="objetivos__item"><img src="./assets/icones/objetivo-item.svg" alt="" width="22" height="22">Aprofundar meus conhecimentos em HTML, CSS e JavaScript.</li>
+                            <li class="objetivos__item"><img src="./assets/icones/objetivo-item.svg" alt="" width="22" height="22">Desenvolver soluções completas, com qualidade e foco na experiência do usuário.</li>
+                            <li class="objetivos__item"><img src="./assets/icones/objetivo-item.svg" alt="" width="22" height="22">Construir uma carreira sólida e de longo prazo na área de tecnologia.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Frase de encerramento -->
+        <blockquote class="frase">
+            <img src="./assets/icones/aspas.svg" alt="" width="34" height="34">
+            <p>“O que começou como uma curiosidade em 2017 tornou-se a profissão que escolhi para o meu futuro.”</p>
+        </blockquote>
+    </main>
+
+    <footer class="sobre__rodape">
+        <p>Desenvolvido por Mateus Felipe Meneghin</p>
+    </footer>
+</body>
+</html>
